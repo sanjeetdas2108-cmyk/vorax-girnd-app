@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d1a">
+<meta name="description" content="LIFEQUEST V2 — your personal anime RPG life tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LIFEQUEST V2</title>
+<style>
+:root{--bg:#080c18;--panel:#111a2d;--panel2:#17233b;--line:#293754;--text:#eef3ff;--muted:#9eacc8;--gold:#f5c85b;--cyan:#69d8ef;--green:#64dda0;--red:#ff7187}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#1c3158 0,#080c18 48%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:24px 18px 14px;max-width:900px;margin:auto}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.brand{font-size:30px;font-weight:950;letter-spacing:1px;margin:3px 0}.subtitle{color:var(--muted);font-size:12px}
+main{max-width:900px;margin:auto;padding:0 14px 40px}.hero,.panel{background:linear-gradient(145deg,#15213a,#0e1628);border:1px solid var(--line);border-radius:20px;padding:17px;margin:10px 0;box-shadow:0 12px 35px #0004}
+.hero{position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:22px;top:8px;font-size:76px;color:#f5c85b22}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.rank{font-size:12px;color:var(--gold);font-weight:900;letter-spacing:1px}.level{font-size:35px;font-weight:950}.muted{color:var(--muted)}.bar{height:10px;background:#293754;border-radius:20px;overflow:hidden;margin:9px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#56cce8,#f5c85b);border-radius:20px;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.stat{background:#0a1222;border:1px solid #263653;border-radius:13px;padding:11px}.stat b{display:block;font-size:21px}.stat span{font-size:11px;color:var(--muted)}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 5px}.tabs{display:flex;gap:7px;overflow:auto;padding:8px 0 12px;position:sticky;top:0;background:#080c18;z-index:4}.tab{white-space:nowrap;border:1px solid var(--line);background:#111a2d;color:var(--muted);padding:9px 13px;border-radius:30px;font-weight:700}.tab.active{background:#eec65a;color:#161b2a;border-color:#eec65a}
+button{cursor:pointer;font:inherit}.primary{background:linear-gradient(90deg,#eec65a,#f3a94d);color:#1a1b24;border:0;border-radius:12px;padding:11px 14px;font-weight:900}.secondary{background:#1b2943;color:var(--text);border:1px solid #344665;border-radius:11px;padding:9px 12px}.danger{background:#381d2c;color:#ff9aad;border:1px solid #673044;border-radius:10px;padding:7px 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.quest{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #263653}.quest:last-child{border:0}.quest input{width:20px;height:20px;accent-color:#eec65a}.questname{font-weight:750}.tag{font-size:10px;color:var(--cyan);text-transform:uppercase;letter-spacing:1px}.xp{color:var(--gold);font-size:12px;font-weight:900;white-space:nowrap}
+input,select{background:#091222;border:1px solid #344665;color:var(--text);padding:11px;border-radius:10px;min-width:0;width:100%}label{font-size:11px;color:var(--muted);display:block;margin:9px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 120px;gap:8px}.skill{padding:12px;background:#0b1425;border:1px solid #293b5a;border-radius:13px;margin:8px 0}.skill .bar{height:7px}.badge{display:inline-block;border:1px solid #4d4a37;color:var(--gold);background:#292519;padding:6px 9px;border-radius:20px;font-size:11px;margin:4px}.locked{opacity:.45;filter:grayscale(1)}.reward{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #263653}.hidden{display:none}.note{font-size:11px;color:var(--muted);line-height:1.5}.footer{text-align:center;color:#71809d;font-size:11px;padding:20px}
+@media(min-width:650px){.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.brand{font-size:36px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">REAL LIFE • REAL PROGRESS</div><div class="brand">✦ LIFEQUEST <span style="color:var(--gold)">V2</span></div><div class="subtitle">ANIME RPG · HUNTER SYSTEM · OFFLINE FIRST</div></header>
+<main>
+<section class="hero">
+ <div class="topline"><div><div class="rank" id="rank">E-RANK HUNTER</div><div class="level" id="level">LEVEL 1</div><div class="muted" id="hunter">Hunter · Awakening begins</div></div><div style="font-size:54px">⚔️</div></div>
+ <div class="row" style="margin-top:15px"><b>Hunter EXP</b><b id="xpText" style="color:var(--gold)">0 / 100 XP</b></div><div class="bar"><div class="fill" id="xpBar"></div></div>
+ <div class="stats"><div class="stat"><b id="coins">0</b><span>🪙 COINS</span></div><div class="stat"><b id="streak">0</b><span>🔥 DAY STREAK</span></div><div class="stat"><b id="done">0</b><span>✓ QUESTS DONE</span></div></div>
+</section>
+<nav class="tabs">
+<button class="tab active" data-tab="quests">Quests</button><button class="tab" data-tab="skills">Skill Trees</button><button class="tab" data-tab="achievements">Achievements</button><button class="tab" data-tab="rewards">Reward Shop</button><button class="tab" data-tab="profile">Profile</button>
+</nav>
+<section id="quests" class="panel">
+ <div class="row"><h2>📜 Daily Missions</h2><span class="tag" id="today"></span></div>
+ <div id="questList"></div>
+ <h3 style="margin-top:16px">＋ Create a quest</h3>
+ <div><label>MISSION NAME</label><input id="taskName" placeholder="e.g. Revise Accountancy chapter 1"></div>
+ <div class="formgrid"><div><label>CATEGORY</label><select id="taskCat"><option>Study</option><option>Football</option><option>Gym</option><option>Discipline</option></select></div><div><label>XP REWARD</label><select id="taskXp"><option value="15">15 XP</option><option value="20">20 XP</option><option value="30" selected>30 XP</option><option value="40">40 XP</option><option value="50">50 XP</option></select></div></div>
+ <button class="primary" style="width:100%;margin-top:12px" id="addTask">ADD MISSION</button>
+ <p class="note">Complete a quest to earn its XP and coins. Daily missions reset each new day; your lifetime XP, coins, skills and achievements stay saved on this device.</p>
+</section>
+<section id="skills" class="panel hidden"><h2>🌳 Hunter Skill Trees</h2><p class="note">Earn category XP by completing quests. Skill ranks are calculated automatically.</p><div id="skillList"></div></section>
+<section id="achievements" class="panel hidden"><h2>🏆 Achievements & Titles</h2><div id="achievementList"></div></section>
+<section id="rewards" class="panel hidden"><h2>🛒 Reward Shop</h2><p class="note">Set your own healthy, realistic rewards. Coins are earned from completed missions.</p><div id="rewardList"></div><h3 style="margin-top:16px">＋ Add a personal reward</h3><label>REWARD NAME</label><input id="rewardName" placeholder="e.g. 30 minutes of gaming"><label>COIN COST</label><input id="rewardCost" type="number" min="1" value="50"><button class="primary" style="width:100%;margin-top:10px" id="addReward">ADD REWARD</button></section>
+<section id="profile" class="panel hidden"><h2>👤 Hunter Profile</h2><label>HUNTER NAME</label><input id="profileName" value="Hunter" maxlength="20"><button class="primary" style="width:100%;margin-top:10px" id="saveName">SAVE NAME</button><div style="margin-top:18px" class="row"><span>Lifetime XP</span><b id="lifeXp">0</b></div><div class="row"><span>Total completed quests</span><b id="lifeDone">0</b></div><div class="row"><span>Longest streak</span><b id="bestStreak">0 days</b></div><hr style="border-color:#293754;margin:17px 0"><h3>Data & privacy</h3><p class="note">Your progress is stored in this browser on this device using local storage. It is not uploaded to an account. Clearing browser data or uninstalling/resetting the app may erase it. Export a backup regularly.</p><div class="row"><button class="secondary" id="export">EXPORT BACKUP</button><button class="secondary" id="importBtn">IMPORT BACKUP</button><input class="hidden" type="file" id="importFile" accept="application/json"></div><button class="danger" style="margin-top:14px;width:100%" id="reset">RESET ALL PROGRESS</button></section>
+<div class="footer">LIFEQUEST V2 · YOUR JOURNEY IS YOUR OWN</div>
+</main>
+<script>
+const KEY='lifequest-v2-save';
+const today=()=>new Date().toLocaleDateString('en-CA');
+const defaultState=()=>({name:'Hunter',xp:0,coins:0,streak:0,bestStreak:0,lastComplete:null,lastDay:today(),totalDone:0,categoryXp:{Study:0,Football:0,Gym:0,Discipline:0},quests:[{id:1,name:'Study for 30 minutes',category:'Study',xp:30,done:false},{id:2,name:'Football ball mastery / recovery-approved practice',category:'Football',xp:40,done:false},{id:3,name:'Complete planned gym session or mobility',category:'Gym',xp:30,done:false},{id:4,name:'Read or plan tomorrow',category:'Discipline',xp:15,done:false}],rewards:[{id:1,name:'30 minutes of guilt-free hobby time',cost:50},{id:2,name:'Choose a favourite movie',cost:100},{id:3,name:'Small planned treat',cost:150}],claimed:[]});
+let state;try{state={...defaultState(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){state=defaultState()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function rankFor(x){let l=Math.floor(x/100)+1;return l>=31?'S':l>=21?'A':l>=13?'B':l>=8?'C':l>=4?'D':'E'}
+function level(){return Math.floor(state.xp/100)+1}
+function complete(id,checked){let q=state.quests.find(x=>x.id===id);if(!q||q.done===checked)return;if(checked){q.done=true;state.xp+=q.xp;state.coins+=Math.max(5,Math.round(q.xp/5));state.totalDone++;state.categoryXp[q.category]=(state.categoryXp[q.category]||0)+q.xp;let d=today();if(state.lastComplete!==d){let y=new Date();y.setDate(y.getDate()-1);let yesterday=y.toLocaleDateString('en-CA');state.streak=state.lastComplete===yesterday?state.streak+1:1;state.lastComplete=d;state.bestStreak=Math.max(state.bestStreak,state.streak)}}else{q.done=false;state.xp=Math.max(0,state.xp-q.xp);state.coins=Math.max(0,state.coins-Math.max(5,Math.round(q.xp/5)));state.totalDone=Math.max(0,state.totalDone-1);state.categoryXp[q.category]=Math.max(0,(state.categoryXp[q.category]||0)-q.xp)}save()}
+function render(){let l=level(),r=rankFor(state.xp),rem=state.xp%100;document.getElementById('rank').textContent=r+'-RANK HUNTER';document.getElementById('level').textContent='LEVEL '+l;document.getElementById('hunter').textContent=state.name+' · '+(r==='S'?'Shadow Monarch potential':'Hunter awakening');document.getElementById('xpText').textContent=rem+' / 100 XP';document.getElementById('xpBar').style.width=rem+'%';document.getElementById('coins').textContent=state.coins;document.getElementById('streak').textContent=state.streak;document.getElementById('done').textContent=state.totalDone;document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});document.getElementById('lifeXp').textContent=state.xp;document.getElementById('lifeDone').textContent=state.totalDone;document.getElementById('bestStreak').textContent=state.bestStreak+' days';document.getElementById('profileName').value=state.name;
+document.getElementById('questList').innerHTML=state.quests.map(q=>`<div class="quest"><input type="checkbox" ${q.done?'checked':''} onchange="complete(${q.id},this.checked)"><div style="flex:1"><div class="questname" style="${q.done?'text-decoration:line-through;color:#8290aa':''}">${esc(q.name)}</div><div class="tag">${esc(q.category)}</div></div><span class="xp">+${q.xp} XP</span><button class="danger" onclick="deleteQuest(${q.id})">×</button></div>`).join('')||'<p class="muted">No missions yet. Add your first quest.</p>';
+let cats=['Study','Football','Gym','Discipline'];document.getElementById('skillList').innerHTML=cats.map(c=>{let x=state.categoryXp[c]||0,sl=Math.floor(x/100)+1;return `<div class="skill"><div class="row"><b>${icon(c)} ${c}</b><span class="xp">Skill Lv. ${sl}</span></div><div class="bar"><div class="fill" style="width:${x%100}%"></div></div><span class="note">${x} category XP · ${100-x%100} XP to next skill level</span></div>`}).join('');
+let ach=[['First Steps',state.totalDone>=1,'Complete your first mission'],['Getting Serious',state.totalDone>=10,'Complete 10 missions'],['Quest Veteran',state.totalDone>=50,'Complete 50 missions'],['Week Warrior',state.bestStreak>=7,'Reach a 7-day streak'],['Rising Hunter',state.xp>=500,'Earn 500 lifetime XP'],['S-Rank Potential',rankFor(state.xp)==='S','Reach S rank']];document.getElementById('achievementList').innerHTML=ach.map(a=>`<div class="skill ${a[1]?'':'locked'}"><div class="row"><b>${a[1]?'🏅':'🔒'} ${a[0]}</b><span class="tag">${a[1]?'UNLOCKED':'LOCKED'}</span></div><span class="note">${a[2]}</span></div>`).join('');
+document.getElementById('rewardList').innerHTML=state.rewards.map(w=>`<div class="reward"><div><b>${esc(w.name)}</b><div class="xp">${w.cost} coins</div></div><button class="secondary" onclick="claim(${w.id})" ${state.coins<w.cost?'disabled':''}>Redeem</button></div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function icon(c){return {Study:'📚',Football:'⚽',Gym:'🏋️',Discipline:'🧠'}[c]||'✦'}
+function deleteQuest(id){state.quests=state.quests.filter(q=>q.id!==id);save()}
+function claim(id){let w=state.rewards.find(x=>x.id===id);if(w&&state.coins>=w.cost){state.coins-=w.cost;state.claimed.push({name:w.name,date:today()});save();alert('Reward redeemed! Enjoy it.')}}
+document.getElementById('addTask').onclick=()=>{let n=document.getElementById('taskName').value.trim();if(!n)return;state.quests.push({id:Date.now(),name:n,category:document.getElementById('taskCat').value,xp:+document.getElementById('taskXp').value,done:false});document.getElementById('taskName').value='';save()};
+document.getElementById('addReward').onclick=()=>{let n=document.getElementById('rewardName').value.trim(),c=+document.getElementById('rewardCost').value;if(!n||c<1)return;state.rewards.push({id:Date.now(),name:n,cost:c});document.getElementById('rewardName').value='';save()};
+document.getElementById('saveName').onclick=()=>{state.name=document.getElementById('profileName').value.trim()||'Hunter';save()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab))});
+document.getElementById('export').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.href=u;a.download='lifequest-backup.json';a.click();URL.revokeObjectURL(u)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x||!Array.isArray(x.quests))throw Error();state={...defaultState(),...x};save();alert('Backup restored.')}catch(err){alert('That backup file could not be read.')}};
+document.getElementById('reset').onclick=()=>{if(confirm('Delete all LIFEQUEST progress on this device? Export a backup first if needed.')){state=defaultState();save()}};
+if(state.lastDay!==today()){state.quests=state.quests.filter(q=>!q.done);state.lastDay=today();localStorage.setItem(KEY,JSON.stringify(state))}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
